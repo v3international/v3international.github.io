@@ -1391,8 +1391,8 @@ body.light .modal{background:#fff}
           <div class="tp-fld">
             <label>Seniority *</label>
             <div class="tp-sen">
-              <div class="tp-sen-btn" id="tp-sen-e" onclick="tpSen('entry')"><div class="title">Entry</div><div class="sub">0–5 yrs</div></div>
-              <div class="tp-sen-btn" id="tp-sen-s" onclick="tpSen('senior')"><div class="title">Senior</div><div class="sub">5+ yrs</div></div>
+              <div class="tp-sen-btn" id="tp-sen-e" onclick="tpSen('entry')"><div class="title">Entry</div><div class="sub">0–7 yrs</div></div>
+              <div class="tp-sen-btn" id="tp-sen-s" onclick="tpSen('senior')"><div class="title">Senior</div><div class="sub">7+ yrs</div></div>
             </div>
           </div>
           <div class="tp-fld">
@@ -2807,7 +2807,7 @@ function renderQBForDisc(key, pool){
 
   const p=bk?.[pool]||[];
   const senColor = pool==='senior'?'var(--gold)':'#4caf7d';
-  const senLabel = pool==='senior'?'Senior Level (5+ yrs)':'Entry Level (0–5 yrs)';
+  const senLabel = pool==='senior'?'Senior Level (7+ yrs)':'Entry Level (0–7 yrs)';
 
   if(!p.length){
     el.innerHTML=renderDisabledListHtml()+`<div style="padding:24px;text-align:center;color:var(--muted);font-size:.88rem">
@@ -3747,7 +3747,7 @@ function populateIntro(){
   if($('intro-position'))$('intro-position').textContent=S.position||'advertised';
   if($('m-disc'))$('m-disc').textContent=S.discipline;
   if($('m-div'))$('m-div').textContent=S.division;
-  if($('m-level'))$('m-level').textContent=S.seniority==='entry'?'Entry (0–5 yrs)':'Senior (5+ yrs)';
+  if($('m-level'))$('m-level').textContent=S.seniority==='entry'?'Entry (0–7 yrs)':'Senior (7+ yrs)';
   if($('m-pos'))$('m-pos').textContent=S.position;
   if($('intro-tag'))$('intro-tag').textContent=S.discipline+' · '+(S.seniority.charAt(0).toUpperCase()+S.seniority.slice(1));
   // Require a fresh acknowledgment every time this briefing is shown —
@@ -4813,7 +4813,7 @@ function buildReport(){
       <div class="p1-title">
         <div class="p1-eyebrow">Technical Clearance Certificate</div>
         <h2>${escH(S.name)}</h2>
-        <div class="p1-subtitle">${escH(S.discipline)} &nbsp;·&nbsp; ${escH(S.division)} &nbsp;·&nbsp; ${S.seniority==='entry'?'Entry Level (0–5 yrs)':'Senior Level (5+ yrs)'} &nbsp;·&nbsp; ${escH(S.position||'—')}</div>
+        <div class="p1-subtitle">${escH(S.discipline)} &nbsp;·&nbsp; ${escH(S.division)} &nbsp;·&nbsp; ${S.seniority==='entry'?'Entry Level (0–7 yrs)':'Senior Level (7+ yrs)'} &nbsp;·&nbsp; ${escH(S.position||'—')}</div>
       </div>
       <div class="verdict-badge ${pc}">
         <div class="vb-pct">${S.pct}%</div>
@@ -4831,7 +4831,7 @@ function buildReport(){
         <div class="ic"><div class="ck">Position Applied For</div><div class="cv">${escH(S.position||'—')}</div></div>
         <div class="ic"><div class="ck">Discipline</div><div class="cv">${escH(S.discipline)}</div></div>
         <div class="ic"><div class="ck">Division</div><div class="cv">${escH(S.division)}</div></div>
-        <div class="ic"><div class="ck">Seniority</div><div class="cv">${S.seniority==='entry'?'Entry (0–5 yrs)':'Senior (5+ yrs)'}</div></div>
+        <div class="ic"><div class="ck">Seniority</div><div class="cv">${S.seniority==='entry'?'Entry (0–7 yrs)':'Senior (7+ yrs)'}</div></div>
         <div class="ic"><div class="ck">Assessment Date</div><div class="cv">${dateStr}</div></div>
       </div>
     </div>
