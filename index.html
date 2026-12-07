@@ -438,7 +438,7 @@ body:not(.light) .sect-pill{background:rgba(201,168,76,.18);color:var(--gold);bo
 .qcard{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--border);background:var(--surface)}
 body:not(.light) .qcard{background:rgba(255,255,255,.04);border-color:rgba(201,168,76,.12)}
 .qcard-meta{padding:14px 22px 0;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
-.qcard-text{font-family:var(--serif);font-size:1.32rem;font-weight:700;line-height:1.42;padding:10px 22px 18px;color:var(--hd)}
+.qcard-text{font-family:var(--serif);font-size:1.32rem;font-weight:700;line-height:1.42;padding:10px 22px 18px;color:var(--hd);white-space:pre-line}
 .opts{padding:0 22px 22px;display:flex;flex-direction:column;gap:9px}
 .justify-wrap{padding:0 22px 22px}
 .justify-lbl{display:block;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.03em;color:var(--muted);margin-bottom:6px}
@@ -4920,7 +4920,7 @@ function buildReport(){
       return `<tr>
         <td class="q-n">${i+1}</td>
         <td><span class="q-sec-pill">${i<5?'A':'B'}</span></td>
-        <td style="font-size:.76rem;font-weight:600;color:#1a1a1a;line-height:1.38">${escH(q.q)}${justifyHtml}</td>
+        <td style="font-size:.76rem;font-weight:600;color:#1a1a1a;line-height:1.38;white-space:pre-line">${escH(q.q)}${justifyHtml}</td>
         <td>${givenHtml}</td>
         <td>${correctHtml}</td>
         <td>${resultHtml}</td>
